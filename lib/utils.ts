@@ -58,7 +58,7 @@ export function getInteractionIcon(type: string): string {
 
 export function validateEmergencyContact(contact: { name: string; phone?: string; farcasterHandle?: string }): boolean {
   return contact.name.trim().length > 0 && (
-    (contact.phone && contact.phone.trim().length > 0) ||
-    (contact.farcasterHandle && contact.farcasterHandle.trim().length > 0)
+    Boolean(contact.phone && contact.phone.trim().length > 0) ||
+    Boolean(contact.farcasterHandle && contact.farcasterHandle.trim().length > 0)
   );
 }
